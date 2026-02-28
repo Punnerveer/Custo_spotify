@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify — Frontend Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="brand-text">Spotify</div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-section="home">
+          <span class="icon">🏠</span> Home
+        </button>
+        <button class="nav-item" data-section="search">
+          <span class="icon">🔍</span> Search
+        </button>
+        <button class="nav-item" data-section="library">
+          <span class="icon">📚</span> Your Library
+        </button>
+      </nav>
+      <div class="library">
+        <div class="library-head">
+          <span>Playlists</span>
+          <button class="pill" id="new-playlist">New</button>
+        </div>
+        <div class="playlist-list" id="playlist-list"></div>
+      </div>
+      <div class="sidebar-footer">
+        <button class="pill" id="install">Install App</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="nav-buttons">
+          <button class="circle">←</button>
+          <button class="circle">→</button>
+        </div>
+        <div class="search">
+          <input type="text" id="search" placeholder="What do you want to play?" />
+        </div>
+        <div class="user">
+          <button class="pill">Upgrade</button>
+          <div class="avatar">JD</div>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-text">
+          <div class="chip">Daily Mix</div>
+          <h1>Focus Flow</h1>
+          <p>Gentle electronica, ambient textures, and modern classical to keep you locked in.</p>
+          <div class="hero-actions">
+            <button class="primary" id="hero-play">Play</button>
+            <button class="ghost" id="hero-save">Save</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"></div>
+        </div>
+      </section>
+
+      <section class="section" id="recent">
+        <div class="section-title">
+          <h2>Recently Played</h2>
+          <button class="ghost">Show all</button>
+        </div>
+        <div class="card-grid" id="recent-grid"></div>
+      </section>
+
+      <section class="section" id="made-for">
+        <div class="section-title">
+          <h2>Made For You</h2>
+          <button class="ghost">Show all</button>
+        </div>
+        <div class="card-grid" id="made-grid"></div>
+      </section>
+
+      <section class="section" id="tracks">
+        <div class="section-title">
+          <h2>Popular Tracks</h2>
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="focus">Focus</button>
+            <button class="chip" data-filter="chill">Chill</button>
+            <button class="chip" data-filter="energy">Energy</button>
+          </div>
+        </div>
+        <div class="track-list" id="track-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="now">
+      <div class="cover" id="now-cover"></div>
+      <div>
+        <div class="title" id="now-title">Select a track</div>
+        <div class="artist" id="now-artist">—</div>
+      </div>
+      <button class="like" id="now-like">♡</button>
+    </div>
+
+    <div class="controls">
+      <div class="buttons">
+        <button class="icon-btn" id="shuffle">🔀</button>
+        <button class="icon-btn" id="prev">⏮</button>
+        <button class="icon-btn play" id="play">▶</button>
+        <button class="icon-btn" id="next">⏭</button>
+        <button class="icon-btn" id="repeat">🔁</button>
+      </div>
+      <div class="progress">
+        <span id="time-current">0:00</span>
+        <input type="range" id="progress" min="0" max="100" value="0" />
+        <span id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div class="extras">
+      <button class="icon-btn" id="queue">☰</button>
+      <button class="icon-btn" id="device">🖥</button>
+      <div class="volume">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="100" value="65" />
+      </div>
+    </div>
+  </footer>
+
+  <div class="queue-panel" id="queue-panel">
+    <div class="queue-head">
+      <h3>Up Next</h3>
+      <button class="ghost" id="queue-close">Close</button>
+    </div>
+    <div class="queue-list" id="queue-list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
